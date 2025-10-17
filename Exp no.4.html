@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Registration Form Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 420px;
+        }
+        
+        h2 {
+            text-align: center;
+            color: white;
+            margin-bottom: 25px;
+            font-size: 28px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        label {
+            font-weight: bold;
+            color: #5a4d8a;
+            display: block;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+        
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border: 2px solid #e0d9f0;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btns {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 12px;
+        }
+        
+        input[type=submit],
+        input[type=reset] {
+            width: 48%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        input[type=submit]:hover,
+        input[type=reset]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        input[type=reset] {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        input[type=reset]:hover {
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+    </style>
+
+    <script>
+        function validateForm() {
+            var fname = document.forms["regForm"]["fname"].value;
+            if (!/^[A-Za-z]+$/.test(fname) || fname.length < 6) {
+                alert("First Name should contain only alphabets and be at least 6 characters.");
+                return false;
+            }
+
+            var lname = document.forms["regForm"]["lname"].value;
+            if (lname == "") {
+                alert("Last Name cannot be empty.");
+                return false;
+            }
+
+            var password = document.forms["regForm"]["password"].value;
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters.");
+                return false;
+            }
+
+            var email = document.forms["regForm"]["email"].value;
+            var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/;
+            if (!emailPattern.test(email)) {
+                alert("Enter a valid email (example: name@domain.com).");
+                return false;
+            }
+
+            var mobile = document.forms["regForm"]["mobile"].value;
+            if (!/^[0-9]{10}$/.test(mobile)) {
+                alert("Mobile number must have exactly 10 digits.");
+                return false;
+            }
+
+            var address = document.forms["regForm"]["address"].value;
+            if (address == "") {
+                alert("Address cannot be empty.");
+                return false;
+            }
+
+            alert("Registration Successful!");
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Registration Form</h2>
+        <form name="regForm" onsubmit="return validateForm()">
+            <label>First Name:</label>
+            <input type="text" name="fname">
+
+            <label>Last Name:</label>
+            <input type="text" name="lname">
+
+            <label>Password:</label>
+            <input type="password" name="password">
+
+            <label>Email:</label>
+            <input type="text" name="email">
+
+            <label>Mobile Number:</label>
+            <input type="text" name="mobile">
+
+            <label>Address:</label>
+            <textarea name="address" rows="3"></textarea>
+
+            <div class="btns">
+                <input type="submit" value="Register">
+                <input type="reset" value="Clear">
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>
